@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Trendr — AI-стилист в WhatsApp для люксовых брендов</title>
+    <meta
+      name="description"
+      content="Trendr — AI-стилист в WhatsApp для люксовых брендов. Персональные рекомендации, актуальные остатки, рост продаж без расширения команды."
+    />
+    <meta
+      property="og:title"
+      content="Trendr — AI-стилист в WhatsApp для люксовых брендов"
+    />
+    <meta
+      property="og:description"
+      content="Персональные продажи в WhatsApp с учетом реальных остатков и профиля клиента."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trendr.vercel.app" />
+    <meta
+      name="theme-color"
+      content="#0b0b0f"
+    />
+    <style>
+      :root {
+        --bg: #09090b;
+        --card: rgba(255, 255, 255, 0.04);
+        --card-border: rgba(255, 255, 255, 0.1);
+        --text: #f5f5f7;
+        --muted: #b6b6c2;
+        --gold: #d4af37;
+        --gold-soft: rgba(212, 175, 55, 0.15);
+        --line: rgba(255, 255, 255, 0.08);
+        --accent: #25d366;
+        --max: 1160px;
+        --radius: 20px;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(212, 175, 55, 0.08),
+            transparent 28%
+          ),
+          linear-gradient(180deg, #060608 0%, #0b0b0f 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(calc(100% - 32px), var(--max));
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(16px);
+        background: rgba(9, 9, 11, 0.72);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #1a1a20, #111116);
+        border: 1px solid rgba(212, 175, 55, 0.24);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        color: var(--gold);
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        padding: 72px 0 36px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-copy {
+        padding: 40px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--gold-soft);
+        border: 1px solid rgba(212, 175, 55, 0.18);
+        color: #f0d98e;
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(36px, 6vw, 64px);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 700px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 18px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        font-weight: 600;
+        transition:
+          transform 0.18s ease,
+          opacity 0.18s ease,
+          border-color 0.18s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #d4af37, #f1d06b);
+        color: #111;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: var(--card-border);
+        color: var(--text);
+      }
+
+      .hero-side {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .stat-card,
+      .chat-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+      }
+
+      .chat-card {
+        padding: 18px;
+      }
+
+      .chat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+
+      .bubble {
+        max-width: 86%;
+        padding: 12px 14px;
+        border-radius: 16px;
+        margin-bottom: 10px;
+        line-height: 1.45;
+        font-size: 14px;
+      }
+
+      .bubble-user {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .bubble-ai {
+        background: rgba(37, 211, 102, 0.12);
+        border: 1px solid rgba(37, 211, 102, 0.16);
+      }
+
+      .stat-card {
+        padding: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .stat {
+        padding: 16px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 24px;
+        margin-bottom: 6px;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .section {
+        padding: 32px 0;
+      }
+
+      .section-title {
+        margin: 0 0 10px;
+        font-size: clamp(26px, 4vw, 40px);
+        letter-spacing: -0.03em;
+      }
+
+      .section-subtitle {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 760px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        padding: 24px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 20px;
+      }
+
+      .card p,
+      .card li {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .list {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 16px;
+        align-items: start;
+        padding: 22px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+      }
+
+      .step-num {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        color: #111;
+        background: linear-gradient(135deg, #d4af37, #f1d06b);
+      }
+
+      .economics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .price {
+        font-size: clamp(32px, 5vw, 52px);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        margin: 10px 0;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .footer-cta {
+        padding: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background:
+          linear-gradient(
+            135deg,
+            rgba(212, 175, 55, 0.12),
+            rgba(255, 255, 255, 0.03)
+          );
+        border: 1px solid rgba(212, 175, 55, 0.14);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      footer {
+        padding: 36px 0 54px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .grid-3,
+        .economics {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero-copy {
+          padding: 28px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          padding-top: 34px;
+        }
+
+        .hero-copy,
+        .chat-card,
+        .card {
+          padding: 20px;
+        }
+
+        .stat-card {
+          grid-template-columns: 1fr;
+        }
+
+        .step {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a
+          href="#top"
+          class="brand"
+        >
+          <div class="brand-mark">T</div>
+          <span>Trendr</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#about">О проекте</a>
+          <a href="#how">Как работает</a>
+          <a href="#economics">Экономика</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="panel hero-copy">
+            <div class="eyebrow">AI-stylist for luxury retail in WhatsApp</div>
+            <h1>
+              Персональные продажи
+              <br />
+              в WhatsApp
+              <br />
+              для люксовых брендов
+            </h1>
+            <p class="lead">
+              Trendr — это AI-стилист, который ведёт диалог с клиентом как
+              персональный консультант, запоминает вкус, показывает доступные
+              прямо сейчас позиции и доводит до покупки.
+            </p>
+
+            <div class="cta-row">
+              <a
+                class="btn btn-primary"
+                href="https://trendr-jade.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Открыть лендинг
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://t.me/dalid_a"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Telegram
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://wa.me/77772930044"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="panel hero-side">
+            <div class="chat-card">
+              <div class="chat-top">
+                <span>WhatsApp clienteling flow</span>
+                <span>live</span>
+              </div>
+              <div class="bubble bubble-user">
+                Ищу вечернюю сумку в чёрном цвете, бюджет до 700 000 ₸
+              </div>
+              <div class="bubble bubble-ai">
+                Подобрал 3 модели в наличии в вашем размере и бюджете. Ближе к
+                вашему стилю — минималистичная кожаная сумка с золотой
+                фурнитурой.
+              </div>
+              <div class="bubble bubble-user">Покажи похожие варианты</div>
+              <div class="bubble bubble-ai">
+                Готово. Добавил похожие модели и отдельный вариант из новой
+                поставки. Могу сразу оформить резерв.
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat">
+                <strong>7 дней</strong>
+                <span>быстрый запуск с каталогом и WhatsApp</span>
+              </div>
+              <div class="stat">
+                <strong>800 000 ₸</strong>
+                <span>подписка в месяц за бутик</span>
+              </div>
+              <div class="stat">
+                <strong>3–4</strong>
+                <span>операционных менеджера можно заместить</span>
+              </div>
+              <div class="stat">
+                <strong>real-time</strong>
+                <span>остатки, размеры, рекомендации и аналитика</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="about"
+      >
+        <div class="container">
+          <h2 class="section-title">Что получает бренд</h2>
+          <p class="section-subtitle">
+            Trendr помогает бутикам и люксовым брендам продавать больше без
+            расширения команды, сохраняя персональный сервис и актуальность
+            предложений.
+          </p>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Больше продаж без найма</h3>
+              <p>
+                AI-ассистент берёт на себя рутинную коммуникацию, помогает
+                менеджерам и снижает нагрузку на операционную команду.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Персональные рекомендации</h3>
+              <p>
+                Гибридные рекомендации на основе поведения, вкуса, бюджета,
+                истории просмотров, избранного и покупок.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Только живой каталог</h3>
+              <p>
+                Синхронизация с 1С, SFTP, Google Drive и CSV. Клиенту
+                показываются только доступные сейчас позиции.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Оперативная аналитика</h3>
+              <p>
+                Топ-товары, избранное без покупки, VIP-сегменты, сигналы и
+                отчёты для бренда и отдела продаж.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>WhatsApp-native опыт</h3>
+              <p>
+                Клиент общается там, где ему удобно. Без установки новых
+                приложений и без потери конверсии.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Безопасность и контроль</h3>
+              <p>
+                Шифрование персональных данных, доступ по ролям, аудит действий
+                и экспорт сегментов в CRM.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="how"
+      >
+        <div class="container">
+          <h2 class="section-title">Как это работает</h2>
+          <p class="section-subtitle">
+            Подключение занимает до 7 дней. После старта Trendr начинает
+            собирать сигналы, формировать стиль-профиль клиента и помогать в
+            каждом следующем касании.
+          </p>
+
+          <div class="timeline">
+            <div class="step">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Подключаем WhatsApp и каталог</h3>
+                <p class="muted">
+                  Интегрируем 1С, Google Drive, Sheets, CSV или SFTP и
+                  настраиваем структуру данных для рекомендаций.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">02</div>
+              <div>
+                <h3>Собираем поведенческие сигналы</h3>
+                <p class="muted">
+                  Просмотры, клики, фавориты, покупки, бюджет, предпочитаемые
+                  категории и скорость отклика.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">03</div>
+              <div>
+                <h3>Строим стиль-паспорт клиента</h3>
+                <p class="muted">
+                  Профиль вкуса обновляется после каждого диалога и помогает
+                  делать более точные персональные подборки.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">04</div>
+              <div>
+                <h3>Рекомендуем и доводим до покупки</h3>
+                <p class="muted">
+                  Похожие товары, персональные предложения, реальные остатки,
+                  цены и удобный сценарий консультации в WhatsApp.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="economics"
+      >
+        <div class="container economics">
+          <div class="card">
+            <h2 class="section-title">Экономика</h2>
+            <p class="muted">
+              Понятная подписочная модель для бутиков и брендов, которым нужен
+              быстрый запуск и измеримый рост.
+            </p>
+            <div class="price">800 000 ₸ / месяц</div>
+            <p class="muted">за бутик</p>
+            <ul class="list">
+              <li>быстрый сетап</li>
+              <li>работа с актуальными остатками</li>
+              <li>AI-рекомендации и сегментация</li>
+              <li>аналитика и экспорт в CRM</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">Пилот</h2>
+            <p class="muted">
+              Пилотный период позволяет быстро проверить влияние на конверсию и
+              зафиксировать рост ключевых метрик.
+            </p>
+            <div class="price">60 дней</div>
+            <ul class="list">
+              <li>запуск под конкретный каталог</li>
+              <li>проверка гипотез по рекомендациям</li>
+              <li>сигналы по VIP-сегментам</li>
+              <li>оценка роста выручки и снижения ФОТ</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="grid-3">
+            <article class="card">
+              <h3>Интеграции</h3>
+              <p>1С REST, SFTP, Google Drive, Google Sheets, CSV, CRM export.</p>
+            </article>
+
+            <article class="card">
+              <h3>Почему сейчас</h3>
+              <p>
+                Клиенты покупают в мессенджерах, а ручная персонализация плохо
+                масштабируется и дорого обходится бренду.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Кратко</h3>
+              <p>
+                Ваш цифровой продавец с актуальными остатками в WhatsApp.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="contact"
+      >
+        <div class="container">
+          <div class="footer-cta">
+            <div>
+              <h2 class="section-title" style="margin-bottom: 8px;">
+                Готов показать Trendr
+              </h2>
+              <p class="section-subtitle" style="margin: 0; max-width: 620px;">
+                Асан Далида — founder проекта Trendr. Если хотите, могу отдельно
+                собрать версию под демо, инвесторов или преподавателя.
+              </p>
+            </div>
+
+            <div class="cta-row" style="margin-top: 0;">
+              <a
+                class="btn btn-primary"
+                href="https://t.me/dalid_a" 
+                target="_blank"
+                rel="noreferrer"
+              >
+                Написать в Telegram
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://wa.me/77772930044"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Написать в WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © 2026 Trendr. AI-stylist for luxury brands in WhatsApp.
+      </div>
+    </footer>
+  </body>
+</html>
